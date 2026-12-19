@@ -1,0 +1,24 @@
+# Hub project page: hardware-project template (pyproject.toml), which adds
+# the Requirements and BOM views (requirements/requirements.csv, bom/bom.csv).
+
+models:
+  pump: { title: "Mag-drive pump", file: main.py, description: "Complete 12 V centrifugal pump sized for 1.8 m3/h at 8.5 m head (264 x 100 x 134 mm)" }
+  cutaway: { title: "Section cutaway", file: cutaway.py, description: "Cover removed and front half sectioned to show impeller, driven rotor, containment cup and drive magnet" }
+
+tables:
+  bom:
+    column_labels:
+      find_number: Find no.
+      part_number: Part number
+      make: Make / buy
+      material: Material
+
+guidance: |
+  Duty point (FLOW, HEAD) is set in main.py; DC40 frame constants and
+  estimated wall thicknesses live in pump/frame.py. Hydraulic sizing
+  (size_pump, duty_impeller, volute_size, volute_spiral, seal_bore) and
+  coupling/motor blocks come from cadbuildr-fluids; ports, O-rings, hose
+  barbs and M4 screws come from cadbuildr-stdlib. Change frame dimensions in
+  pump/frame.py and assembly stacking in pump/unit.py rather than editing
+  library blocks. Keep requirements/requirements.csv and bom/bom.csv in step
+  when changing duty point or hardware.
