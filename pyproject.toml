@@ -17,4 +17,4 @@ cadbuildr-robotics = ">=0.1.0"
 cadbuildr-fluids = ">=0.1.0"
 
 [tool.cadbuildr.project]
-template = "default"
+template = "hardware-project"
