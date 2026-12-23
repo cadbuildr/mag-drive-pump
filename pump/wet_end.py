@@ -20,8 +20,8 @@ from cadbuildr.foundation import (
     make_anchor,
 )
 from cadbuildr.foundation.interfaces import Shaft
-from cadbuildr.fluids import seal_bore, volute_spiral
-from cadbuildr.fluids.impeller import RUNNING_GAP, TONGUE
+from cadbuildr.fluids.pumps import seal_bore, volute_spiral
+from cadbuildr.fluids.pumps.impeller import RUNNING_GAP, TONGUE
 from cadbuildr.stdlib.interfaces import Port
 from cadbuildr.stdlib.standards import pipe_thread
 

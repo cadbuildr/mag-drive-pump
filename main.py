@@ -19,7 +19,7 @@ Run it with Play in CADbuildr Prototype, or ``python main.py``.
 """
 
 from cadbuildr.foundation import show
-from cadbuildr.fluids import size_pump
+from cadbuildr.fluids.pumps import size_pump
 
 from pump import DC40, MagDrivePump
 

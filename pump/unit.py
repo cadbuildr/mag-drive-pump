@@ -4,9 +4,9 @@ impeller -> cover, every part mated at shared datums on the pump axis."""
 from __future__ import annotations
 
 from cadbuildr.foundation import Assembly
-from cadbuildr.fluids import (
+from cadbuildr.fluids.errors import AeroError
+from cadbuildr.fluids.pumps import (
     DriveMagnet,
-    FluidsError,
     MagnetRotor,
     MotorLead,
     PumpDuty,
@@ -66,7 +66,7 @@ class MagDrivePump(Assembly):
         hyd = (round(duty.d2, 2), round(b3, 2), round(throat_h, 2), duty.cutwater_gap)
         g = WetEnd(*hyd, port, 0.0, mag_d)
         if g.dc / 2.0 + FOOT_T_EST >= h:
-            raise FluidsError(
+            raise AeroError(
                 f"a {g.dc:.0f} mm casing does not clear the foot (shaft at {h:g} mm)"
             )
         casing = MagDriveCasing(g, section=section)
@@ -109,7 +109,7 @@ class MagDrivePump(Assembly):
         cup_back = g.cup_l - 5.0
         hub_l = (ad_l - 6.0) - cup_back - 3.0
         if hub_l < 1.0:
-            raise FluidsError(
+            raise AeroError(
                 "the adapter is too short for the cup: no room for the drive magnet"
             )
         drive = DriveMagnet(cup_d=g.cup_d, ring_length=cup_back, hub_length=hub_l)
